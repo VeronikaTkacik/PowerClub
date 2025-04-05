@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Опис товару</title>
+    <link rel="stylesheet" href="description.css" />
+  </head>
+  <body>
+    <div class="nav-categories">
+      <span class="category active">СПОРТИВНІ ДОБАВКИ</span>
+      <span class="category active">ЗДОРОВЕ ХАРЧУВАННЯ</span>
+      <span class="category active">СПОРТИВНИЙ ОДЯГ</span>
+      <span class="category active">ІНШЕ</span>
+    </div>
+    <div class="search-container">
+      <input type="text" class="search-input" placeholder="Пошук..." />
+      <button class="search-btn">
+        <img src="search-icon.png" alt="Search" />
+      </button>
+    </div>
+
+    <header class="header">
+      <div class="language-menu" id="languageMenu">
+        <span class="UK" id="selectedLanguage">UK</span>
+        <span class="arrow">&#9662;</span>
+        <ul class="language" id="languageDrop">
+          <li data-lang="EN">English</li>
+          <li data-lang="UA">Українська</li>
+          <li data-lang="FR">Français</li>
+        </ul>
+      </div>
+    </header>
+
+    <div class="logo">
+      <img src="POWE-Photoroom.jpeg" alt="Logo" />
+    </div>
+
+    <main>
+      <div id="product-details"></div>
+    </main>
+
+    <script src="description.js"></script>
+  </body>
+</html>

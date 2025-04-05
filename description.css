@@ -1,0 +1,272 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: white;
+}
+
+.header {
+    background-color: #FF8C00;
+    width: 100%;
+    height: 60px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 25px;
+    z-index: 10;
+    /* Відступ від правого краю */
+}
+
+.language-menu {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    /* Відстань між "UK" і стрілкою */
+    position: relative;
+    cursor: pointer;
+}
+
+.UK {
+    font-size: 14px;
+    font-weight: bold;
+    color: #FFFFFF;
+}
+
+/* Стилізація стрілки */
+.arrow {
+    font-size: 17px;
+    color: #FFFFFF;
+    transition: transform 0.3s ease;
+    position: relative;
+    top: -2px;
+}
+
+/* Стилізація випадаючого списку */
+.language {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    background: white;
+    list-style: none;
+    border: 1px solid #ccc;
+    padding: 5px 0;
+    border-radius: 5px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    min-width: 100px;
+}
+
+.language li {
+    padding: 8px 15px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 14px;
+}
+
+.language li:hover {
+    background: #f0f0f0;
+}
+
+/* Коли меню активне, стрілка повертається */
+.language-menu.active .arrow {
+    transform: rotate(180deg);
+}
+
+.logo {
+    position: absolute;
+    top: 70px;
+    left: 20px;
+}
+
+.logo img {
+    width: 286px;
+    height: 98px;
+}
+
+#product-details {
+    display: flex;
+    align-items: flex-start;
+    margin-top: 280px;
+    margin-left: 25px;
+    gap: 47px;
+
+    /* Відстань між карткою та описом */
+}
+
+/* Контейнер зображення */
+.image-card {
+    border: 2px solid #FF8C00;
+    border-radius: 15px;
+    width: 350px;
+    height: 508px;
+    padding: 20px;
+    background-color: #fff;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.image-card img {
+    width: 312px;
+    height: 379px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Інформація про товар */
+.product-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    max-width: 600px;
+    margin-top: 1px;
+}
+
+.product-info h3 {
+    font-size: 32px;
+    color: #FF8C00;
+    margin-bottom: 10px;
+}
+
+.product-description {
+    font-size: 16px;
+    margin-bottom: 26px;
+    color: #000;
+    margin-top: 142px;
+
+}
+.orange-word {
+    color: #FF8C00;
+    font-weight: bold;
+}
+
+.price {
+    font-weight: bold;
+    font-size: 18px;
+    color: #333;
+}
+
+.buy-btn {
+    padding: 12px 25px;
+    background-color: #FF8C00;
+    border: none;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 15px;
+}
+
+.buy-btn:hover {
+    background-color: #e67c00;
+}
+.nav-categories {
+    position: absolute;
+    top: 175px;
+    /* Відступ 15px від логотипу */
+    left: 20px;
+    display: flex;
+    gap: 24px;
+}
+
+.category {
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    position: relative;
+}
+
+.category.active::after,
+.category:hover::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: #FF8C00;
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+}
+
+/* Основний стиль тексту */
+.description {
+    position: absolute;
+    top: 225px;
+    /* 15px нижче помаранчевих рисочок */
+    left: 11px;
+    /* Відступ 11px зліва */
+    font-size: 14px;
+    font-weight: 400;
+    /* Нежирний */
+    color: #000;
+    /* Чорний або інший основний колір тексту */
+}
+
+/* Стиль для помаранчевого слова */
+.description .highlight {
+    color: #FF8C00;
+    /* Помаранчевий, як інші елементи */
+    font-weight: bold;
+}
+.search-container {
+    position: fixed;
+    top: 100px;
+    /* Відстань від шапки */
+    left: 50%;
+    /* Вирівнювання по центру */
+    transform: translateX(-50%);
+    /* Центрування */
+    width: 616px;
+    /* Ширина як у дизайні */
+    height: 33px;
+    /* Висота як у дизайні */
+    background: #F3F0F0;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.search-input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-size: 16px;
+    padding: 8px 12px;
+    outline: none;
+}
+
+.search-btn {
+    width: 40px;
+    height: 33px;
+    background: #FF8C00;
+    border: none;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.search-btn img {
+    width: 18px;
+    height: 18px;
+}
+.orange-title {
+    color: #FF8C00;
+    font-weight: bold;
+}
+
+.black-title {
+    color: #000000;
+}
