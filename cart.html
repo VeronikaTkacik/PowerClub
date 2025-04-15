@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Кошик – PowerClub</title>
+    <link rel="stylesheet" href="cart.css" />
+    <link rel="stylesheet" href="adapt.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="logo">
+        <a href="index.html">
+          <img src="snapedit_1743931624838.jpeg" alt="Logo" />
+        </a>
+      </div>
+      <div class="language-menu" id="languageMenu">
+        <span class="UK" id="selectedLanguage">UK</span>
+        <span class="arrow">&#9662;</span>
+        <ul class="language" id="languageDrop">
+          <li data-lang="EN">English</li>
+          <li data-lang="UA">Українська</li>
+          <li data-lang="FR">Français</li>
+        </ul>
+      </div>
+      <div class="nav-categories">
+        <div class="category-wrapper"></div>
+        <span class="category active">СПОРТИВНІ ДОБАВКИ</span>
+        <span class="category active">ЗДОРОВЕ ХАРЧУВАННЯ</span>
+        <span class="category active">СПОРТИВНИЙ ОДЯГ</span>
+        <span class="category active">ІНШЕ</span>
+      </div>
+      <div class="search-container">
+        <input
+          type="text"
+          class="search-input"
+          id="searchInput"
+          placeholder="Пошук..."
+          oninput="searchProducts()"
+        />
+        <button class="search-btn">
+          <img src="search-icon.png" alt="Search" />
+        </button>
+        <ul id="suggestions" class="suggestions-list"></ul>
+        <!-- Список підказок -->
+      </div>
+    </header>
+
+    <main class="cart-container" id="cart-container">
+      <!-- Товари або повідомлення вставляються через JS -->
+    </main>
+
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-section">
+          <h4>Контакти:</h4>
+          <ul>
+            <li><a href="#">Умови використання</a></li>
+            <li><a href="#">Доставка та оплата</a></li>
+            <li><a href="#">Політика конфіденційності</a></li>
+            <li><a href="#">Повернення товару</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Наші соцмережі:</h4>
+          <div class="footer-socials">
+            <img src="facebook.png" alt="Facebook" />
+            <img src="instagram.png" alt="Instagram" />
+            <img src="youtube.png" alt="YouTube" />
+            <img src="tiktok.png" alt="TikTok" />
+          </div>
+        </div>
+        <div class="footer-section">
+          <h4>Зв'яжіться з нами:</h4>
+          <p>PowerClub</p>
+          <p>Головний офіс: м. Київ, вул. Незалежності, 10</p>
+          <p>+380 44 444 45 67</p>
+          <p><a href="mailto:info@PowerClub.ua">info@PowerClub.ua</a></p>
+        </div>
+        <div class="footer-text">
+          <a href="">© 2024 - 2025 PowerClub</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="cart.js" defer></script>
+    <div class="user-container">
+      <a href="registration.html#register" class="btn">
+        <img
+          class="user"
+          width="64"
+          height="64"
+          src="https://img.icons8.com/puffy/32/ff8c00/user.png"
+          alt="user"
+        />
+      </a>
+      <a href="cart.html" class="icon-wrapper">
+        <img
+          class="cart"
+          width="64"
+          height="64"
+          src="https://img.icons8.com/external-creatype-outline-colourcreatype/64/1A1A1A/external-shopping-interface-a2-creatype-outline-colourcreatype.png"
+          alt="shopping cart"
+        />
+        <span id="cart-count" class="cart-count">0</span>
+      </a>
+    </div>
+  </body>
+</html>

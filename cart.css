@@ -1,0 +1,410 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #fff;
+    color: #333;
+
+}
+main.cart-container {
+    flex: 1;
+    padding: 40px 20px;
+    /* Відступи для контенту */
+}
+
+/* ========== HEADER ========== */
+
+.header {
+    background-color: #FF8C00;
+    width: 100%;
+    height: 60px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0 25px;
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    position: absolute;
+    top: 70px;
+    left: 20px;
+}
+
+.logo img {
+    width: 286px;
+    height: 98px;
+}
+
+.language-menu {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    position: relative;
+}
+
+.UK {
+    font-size: 14px;
+    font-weight: bold;
+    color: #fff;
+}
+
+.arrow {
+    font-size: 17px;
+    color: #fff;
+    transition: transform 0.3s ease;
+    top: -2px;
+    position: relative;
+}
+
+.language-menu.active .arrow {
+    transform: rotate(180deg);
+}
+
+.language {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    list-style: none;
+    padding: 5px 0;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.language li {
+    padding: 8px 15px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.language li:hover {
+    background-color: #f0f0f0;
+}
+
+/* ========== CART STYLES ========== */
+
+.cart-container {
+    max-width: 1000px;
+    margin: 100px auto 40px;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    min-height: 70vh;
+}
+
+.cart-item {
+    width: 100%;
+    max-width: 700px;
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid #e4e4e4;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInZUI 0.6s forwards;
+}
+
+@keyframes fadeInZUI {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.cart-item:hover {
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+    transform: translateY(-4px);
+}
+
+.cart-item img {
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+}
+
+.cart-item-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.cart-item-info h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #222;
+}
+
+.cart-item-info p {
+    font-size: 16px;
+    color: #777;
+}
+
+.quantity {
+    width: 70px;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    text-align: center;
+}
+
+.remove-btn {
+    background-color: #f5171b;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.remove-btn:hover {
+    background-color: #d10e15;
+}
+
+.cart-total {
+    max-width: 700px;
+    width: 100%;
+    margin-top: 20px;
+    text-align: right;
+}
+
+.cart-total h2 {
+    font-size: 22px;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.checkout-btn {
+    background-color: #FF8C00;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    font-size: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.checkout-btn:hover {
+    background-color: #e67600;
+}
+
+/* ========== FOOTER ========== */
+
+.footer {
+    background-color: #E07B00;
+    /*background-color: black;*/
+    /* Чорний фон */
+    color: white;
+    /* Білий текст */
+    padding: 40px 0;
+    /* Відступи у футері */
+    margin-top: 200px;
+}
+
+.footer-container {
+    width: 90%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 200px;
+    margin: 10px;
+}
+
+.footer a {
+    color: white;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+
+.footer-socials {
+    display: flex;
+    gap: 15px;
+}
+
+.footer-socials img {
+    margin-top: 15px;
+    width: 25px;
+    height: 25px;
+}
+
+.footer p {
+    margin-bottom: 8px;
+    /* або більше, як тобі зручно */
+}
+
+.footer p:last-child {
+    margin-bottom: 0;
+    /* щоб останній не мав зайвого відступу */
+}
+
+.footer h4 {
+    margin-bottom: 8px;
+    /* або більше, як тобі зручно */
+}
+
+.footer li {
+    margin-bottom: 8px;
+    /* або більше, як тобі зручно */
+}
+
+.footer-text {
+    width: 100%;
+    text-align: center;
+    margin-top: 20px;
+    font-size: 17px;
+    color: #888;
+}
+.search-container {
+    position: absolute;
+    top: 100px;
+    /* Відстань від шапки */
+    left: 50%;
+    /* Вирівнювання по центру */
+    transform: translateX(-50%);
+    /* Центрування */
+    width: 616px;
+    /* Ширина як у дизайні */
+    height: 33px;
+    /* Висота як у дизайні */
+    background: #F3F0F0;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+}
+
+.search-input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-size: 16px;
+    padding: 8px 12px;
+    outline: none;
+}
+
+.search-btn {
+    width: 40px;
+    height: 33px;
+    background: #FF8C00;
+    border: none;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.search-btn img {
+    width: 18px;
+    height: 18px;
+}
+/* Категорії */
+.nav-categories {
+    position: absolute;
+    top: 175px;
+    /* Відступ 15px від логотипу */
+    left: 20px;
+    display: flex;
+    gap: 24px;
+}
+
+.category {
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    position: relative;
+}
+
+.category.active::after,
+.category:hover::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: #FF8C00;
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+}
+.user-container {
+    position: absolute;
+    top: 100px;
+    /* Відстань від верху сторінки */
+    right: 20px;
+    /* Відступ справа */
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    /* Відстань між елементами */
+    z-index: 20;
+}
+
+.icon-wrapper img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    display: block;
+    transform: translateY(-3px);
+}
+
+/* Іконка користувача */
+.user {
+    width: 26px;
+    height: 26px;
+    cursor: pointer;
+}
+
+/* Іконка корзини */
+.user-container img:nth-child(2) {
+    width: 25px;
+    height: 25px;
+    cursor: pointer;
+}
+/* Додаткові стилі для ярлика з кількістю товарів */
+.cart-count {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background-color: #FF8C00;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 50%;
+    padding: 5px 10px;
+    min-width: 20px;
+    text-align: center;
+    z-index: 10;
+}

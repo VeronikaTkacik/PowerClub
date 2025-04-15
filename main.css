@@ -11,9 +11,6 @@ body {
 
     
 }
-
-
-
 .header {
     background-color: #FF8C00;
     width: 100%;
@@ -111,6 +108,7 @@ body {
     display: flex;
     align-items: center;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
 }
 
 .search-input {
@@ -291,7 +289,7 @@ body {
 }
 .product-card1 {
 
-    margin-top: 44px;
+    margin-top: 40px;
     margin-left: 45px;
     width: 228px;
     /* Задайте потрібну ширину */
@@ -443,4 +441,250 @@ a:hover {
     /* Трохи світліший чорний колір при наведенні */
     text-decoration: underline;
     /* Підкреслення при наведенні */
+}
+.category-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: white;
+    border: 1px solid #ccc;
+    min-width: 200px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    z-index: 100;
+}
+
+.dropdown li {
+    padding: 10px;
+    cursor: pointer;
+}
+
+.dropdown li:hover {
+    background-color: #f2f2f2;
+}
+
+.suggestions-list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    display: none;
+    /* Сховати за замовчуванням */
+    z-index: 9999;
+    list-style-type: none;
+}
+.language {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    background: white;
+    list-style: none;
+    border: 1px solid #ccc;
+    padding: 5px 0;
+    border-radius: 5px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    /* Високий, але не найбільший для мови */
+}
+
+.suggestions-list li {
+    padding: 8px 15px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.suggestions-list li:hover {
+    background-color: #f0f0f0;
+}
+/* Додаткові стилі для ярлика з кількістю товарів */
+.cart-count {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background-color: #FF8C00;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 50%;
+    padding: 3px 10px;
+    min-width: 20px;
+    text-align: center;
+    z-index: 10;
+}
+/* Preloader overlay */
+.preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.8);
+    /* Прозорий білий фон */
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* SVG filter must be hidden */
+.filter {
+    position: absolute;
+    visibility: hidden;
+}
+
+/* Gooey dots */
+.dots {
+    filter: url(#gooeyness);
+    padding: 30px;
+}
+
+.dot {
+    background: orange;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 20px;
+    width: 32px;
+    height: 32px;
+}
+
+.dot:first-child {
+    animation: FirstDot 3s infinite;
+}
+
+.dot:nth-child(2) {
+    animation: SecondDot 3s infinite;
+}
+
+.dot:nth-child(3) {
+    animation: ThirdDot 3s infinite;
+}
+
+.dot:nth-child(4) {
+    animation: FourthDot 3s infinite;
+}
+
+.dot:nth-child(5) {
+    animation: FifthDot 3s infinite;
+}
+
+@keyframes FirstDot {
+    0% {
+        transform: scale(1) translateX(0);
+    }
+
+    25% {
+        transform: scale(2.5) translateX(0);
+    }
+
+    50% {
+        transform: scale(1) translateX(0);
+    }
+
+    83% {
+        transform: scale(1) translateX(240px);
+    }
+
+    100% {
+        transform: scale(1) translateX(0);
+    }
+}
+
+@keyframes SecondDot {
+    0% {
+        transform: translateX(0px);
+    }
+
+    27% {
+        transform: translateX(-40px);
+    }
+
+    50% {
+        transform: translateX(0px);
+    }
+
+    81% {
+        transform: translateX(180px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+@keyframes ThirdDot {
+    0% {
+        transform: translateX(0px);
+    }
+
+    29% {
+        transform: translateX(-100px);
+    }
+
+    50% {
+        transform: translateX(0px);
+    }
+
+    79% {
+        transform: translateX(120px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+@keyframes FourthDot {
+    0% {
+        transform: translateX(0px);
+    }
+
+    31% {
+        transform: translateX(-160px);
+    }
+
+    50% {
+        transform: translateX(0px);
+    }
+
+    77% {
+        transform: translateX(60px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+@keyframes FifthDot {
+    0% {
+        transform: scale(1) translateX(0);
+    }
+
+    33% {
+        transform: scale(1) translateX(-220px);
+    }
+
+    50% {
+        transform: scale(1) translateX(0);
+    }
+
+    75% {
+        transform: scale(2.5) translateX(0);
+    }
+
+    100% {
+        transform: scale(1) translateX(0);
+    }
 }
