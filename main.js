@@ -17,81 +17,70 @@ const products = [
   { name: 'Шоколадний ZERO SIRUP - GymBeam' }
 ];
 
-function searchProducts() {
-  const query = document.getElementById('searchInput').value.toLowerCase();
-  const suggestionsList = document.getElementById('suggestions');
-  suggestionsList.innerHTML = ''; // Очищаємо список перед кожним новим запитом
-
-  if (query.length > 0) {
-    const filteredProducts = products.filter(product => product.name.toLowerCase().includes(query));
-    
-    if (filteredProducts.length > 0) {
-      suggestionsList.style.display = 'block'; // Показуємо список підказок
-      filteredProducts.forEach(product => {
-        const listItem = document.createElement('li');
-        listItem.textContent = product.name;
-        listItem.onclick = () => {
-          document.getElementById('searchInput').value = product.name; // Заповнюємо поле пошуку
-          suggestionsList.style.display = 'none'; // Сховуємо підказки після вибору
-        };
-        suggestionsList.appendChild(listItem);
-      });
-    } else {
-      suggestionsList.style.display = 'none'; // Якщо нічого не знайдено, ховаємо список підказок
-    }
-  } else {
-    suggestionsList.style.display = 'none'; // Ховаємо список підказок, якщо поле порожнє
-  }
-}
-
-
-// Отримуємо елемент пошукового поля
-const searchInput = document.getElementById('searchInput');
-
-// Додаємо обробник події для натискання клавіші Enter
-searchInput.addEventListener('keydown', function(event) {
-    // Перевіряємо, чи була натиснута клавіша Enter
-    if (event.key === 'Enter') {
-        // Отримуємо значення пошукового запиту
-        const query = searchInput.value.trim();
-
-        // Якщо запит не порожній, переходимо на сторінку з описом товару
-        if (query) {
-            // Тут можна додати логіку для формування URL на основі запиту
-            // Наприклад, передати запит як параметр у URL
-            window.location.href = `/description.html?search=${encodeURIComponent(query)}`;
-        }
-    }
-});
-function searchProducts() {
-  const query = searchInput.value.toLowerCase();
-  const suggestionsList = document.getElementById('suggestions');
-  suggestionsList.innerHTML = ''; // Очищаємо список перед кожним новим запитом
-
-  if (query.length > 0) {
-    const filteredProducts = products.filter(product => product.name.toLowerCase().includes(query));
-    
-    if (filteredProducts.length > 0) {
-      suggestionsList.style.display = 'block'; // Показуємо список підказок
-      filteredProducts.forEach(product => {
-        const listItem = document.createElement('li');
-        listItem.textContent = product.name;
-        listItem.onclick = () => {
-          searchInput.value = product.name; // Заповнюємо поле пошуку
-          suggestionsList.style.display = 'none'; // Сховуємо підказки після вибору
-        };
-        suggestionsList.appendChild(listItem);
-      });
-    } else {
-      suggestionsList.style.display = 'none'; // Якщо нічого не знайдено, ховаємо список підказок
-    }
-  } else {
-    suggestionsList.style.display = 'none'; // Ховаємо список підказок, якщо поле порожнє
-  }
-}
 document.addEventListener('DOMContentLoaded', () => {
+  const searchInput = document.getElementById('searchInput');
+  const suggestionsList = document.getElementById('suggestions');
   const cartCountElement = document.getElementById('cart-count');
+  const preloader = document.getElementById('preloader');
 
+  // 🔍 Пошук і підказки
+  function searchProducts() {
+    const query = searchInput.value.toLowerCase();
+    suggestionsList.innerHTML = '';
+
+    if (query.length > 0) {
+      const filteredProducts = products.filter(product =>
+        product.name.toLowerCase().includes(query)
+      );
+
+      if (filteredProducts.length > 0) {
+        suggestionsList.style.display = 'block';
+        filteredProducts.forEach((product, index) => {
+          const listItem = document.createElement('li');
+          listItem.textContent = product.name;
+          listItem.onclick = () => {
+            // Встановлюємо значення, очищаємо підказки та переходимо
+            searchInput.value = '';
+            suggestionsList.style.display = 'none';
+            const productIndex = products.findIndex(p => p.name === product.name);
+            if (productIndex !== -1) {
+              const productId = productIndex + 1;
+              window.location.href = `description.html?id=${productId}`;
+            }
+          };
+          suggestionsList.appendChild(listItem);
+        });
+      } else {
+        suggestionsList.style.display = 'none';
+      }
+    } else {
+      suggestionsList.style.display = 'none';
+    }
+  }
+
+  // Подія вводу в поле пошуку
+  searchInput.addEventListener('input', searchProducts);
+
+  // Enter для переходу
+  searchInput.addEventListener('keydown', function (event) {
+    if (event.key === 'Enter') {
+      const query = searchInput.value.trim().toLowerCase();
+      const productIndex = products.findIndex(product =>
+        product.name.toLowerCase() === query
+      );
+
+      if (productIndex !== -1) {
+        const productId = productIndex + 1;
+        searchInput.value = '';
+        suggestionsList.style.display = 'none';
+        window.location.href = `description.html?id=${productId}`;
+      } else {
+        alert('Товар не знайдено');
+      }
+    }
+  });
+
+  // 🛒 Лічильник кошика
   function updateCartCount() {
     const cart = JSON.parse(localStorage.getItem('cart')) || [];
     const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
@@ -99,31 +88,60 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   updateCartCount();
-});
 
-
-document.addEventListener('DOMContentLoaded', () => {
-  const preloader = document.getElementById('preloader');
-
-  // Сховати прелоадер після завантаження
+  // ⏳ Прелоадер
   if (preloader) {
     setTimeout(() => {
       preloader.style.display = 'none';
-    }, 500); // можна збільшити до 1000
+    }, 500);
   }
 
-  // Додаємо анімацію при переході на сторінки товару / кошика / реєстрації
-  const links = document.querySelectorAll('a[href*="description.html"], a[href="cart.html"], a[href="registration.html#register"]');
+  // Анімація переходу
+  const links = document.querySelectorAll(
+    'a[href*="description.html"], a[href="cart.html"], a[href="registration.html#register"]'
+  );
 
   links.forEach(link => {
-    link.addEventListener('click', (e) => {
+    link.addEventListener('click', e => {
       e.preventDefault();
       preloader.style.display = 'flex';
       setTimeout(() => {
         window.location.href = link.getAttribute('href');
-      }, 800); // затримка перед переходом
+      }, 800);
     });
   });
 });
 
 
+
+document.addEventListener('DOMContentLoaded', () => {
+  const languageMenu = document.getElementById('languageMenu');
+  const selectedLanguage = document.getElementById('selectedLanguage');
+  const languageDrop = document.getElementById('languageDrop');
+
+  // Відкриваємо / закриваємо список при натисканні
+  languageMenu.addEventListener('click', () => {
+    languageMenu.classList.toggle('active');
+    languageDrop.style.display = languageDrop.style.display === 'block' ? 'none' : 'block';
+  });
+
+  // Вибір мови
+  languageDrop.addEventListener('click', (event) => {
+    const selectedLang = event.target.getAttribute('data-lang');
+    if (selectedLang) {
+      // Оновлюємо текст на кнопці відповідно до абревіатури
+      let langAbbr = '';
+      if (selectedLang === 'EN') {
+        langAbbr = 'EN'; // Англійська
+      } else if (selectedLang === 'UA') {
+        langAbbr = 'UA'; // Українська
+      } else if (selectedLang === 'FR') {
+        langAbbr = 'FR'; // Французька
+      }
+
+      selectedLanguage.textContent = langAbbr;
+      languageDrop.style.display = 'none';
+      languageMenu.classList.remove('active');
+    }
+  });
+});

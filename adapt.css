@@ -1,9 +1,9 @@
-/* 
+
 @media (max-width: 992px) {
     .search-container {
         width: 50%;
         top: 25px;
-        margin-left: auto;
+        margin-left: 10px;
         margin-right: 400px;
     }
 
@@ -28,6 +28,7 @@
     .product-container1 {
         grid-template-columns: repeat(2, 1fr);
         gap: 20px;
+        
     }
 
     .footer-container {
@@ -41,8 +42,14 @@
         text-align: center;
     }
 }
+    .product-card,
+    .product-card1 {
+        margin-bottom: 15px;
+        /* Зменшено відстань між товарами */
+        padding: 15px;
+    }
 
-
+/*
 @media (max-width: 360px) {
     .header {
         flex-direction: column;
