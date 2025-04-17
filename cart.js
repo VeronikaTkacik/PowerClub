@@ -87,6 +87,40 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 
+document.addEventListener('DOMContentLoaded', () => {
+  const languageMenu = document.getElementById('languageMenu');
+  const selectedLanguage = document.getElementById('selectedLanguage');
+  const languageDrop = document.getElementById('languageDrop');
+
+  // Відкриваємо / закриваємо список при натисканні
+  languageMenu.addEventListener('click', () => {
+    languageMenu.classList.toggle('active');
+    languageDrop.style.display = languageDrop.style.display === 'block' ? 'none' : 'block';
+  });
+
+  // Вибір мови
+  languageDrop.addEventListener('click', (event) => {
+    const selectedLang = event.target.getAttribute('data-lang');
+    if (selectedLang) {
+      // Оновлюємо текст на кнопці відповідно до абревіатури
+      let langAbbr = '';
+      if (selectedLang === 'EN') {
+        langAbbr = 'EN'; // Англійська
+      } else if (selectedLang === 'UA') {
+        langAbbr = 'UA'; // Українська
+      } else if (selectedLang === 'FR') {
+        langAbbr = 'FR'; // Французька
+      }
+
+      selectedLanguage.textContent = langAbbr;
+      languageDrop.style.display = 'none';
+      languageMenu.classList.remove('active');
+    }
+  });
+});
+
+
+
 
 
 

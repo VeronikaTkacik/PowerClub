@@ -62,7 +62,7 @@ body {
     padding: 5px 0;
     border-radius: 5px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    z-index: 1000;
+    z-index: 50;
     min-width: 100px;
 }
 
@@ -305,7 +305,7 @@ body {
     position: absolute;
     top: 100px;
     /* Відстань від верху сторінки */
-    right: 20px;
+    right: 15px;
     /* Відступ справа */
     display: flex;
     align-items: center;
@@ -332,6 +332,7 @@ body {
     width: 25px;
     height: 25px;
     cursor: pointer;
+    z-index: 10;
 }
 .product-card1 {
 
@@ -530,20 +531,7 @@ a:hover {
     z-index: 9999;
     list-style-type: none;
 }
-.language {
-    display: none;
-    position: absolute;
-    right: 0;
-    top: 100%;
-    background: white;
-    list-style: none;
-    border: 1px solid #ccc;
-    padding: 5px 0;
-    border-radius: 5px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    z-index: 10000;
-    /* Високий, але не найбільший для мови */
-}
+
 
 .suggestions-list li {
     padding: 8px 15px;
@@ -564,10 +552,10 @@ a:hover {
     font-size: 14px;
     font-weight: bold;
     border-radius: 50%;
-    padding: 5px 10px;
+    padding: 1px 5px;
     min-width: 20px;
     text-align: center;
-    z-index: 999;
+    z-index: 20;
 }
 /* Preloader overlay */
 .preloader {
