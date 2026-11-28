@@ -268,3 +268,140 @@ form {
         font-size: 30px;
     }
 }
+
+/* Login and registration: keep active-class switching, allow short screens to scroll. */
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 16px;
+}
+
+.container {
+    width: min(850px, 100%);
+    margin: 0;
+}
+
+.form-box {
+    padding: clamp(20px, 4vw, 40px);
+}
+
+.social-icons {
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.social-icons a {
+    margin: 0;
+}
+
+.toggle-panel {
+    padding: 16px;
+    text-align: center;
+}
+
+.toggle-panel h1 {
+    font-size: clamp(24px, 4vw, 36px);
+}
+
+@media (max-width: 650px),
+(max-height: 620px) {
+    body {
+        align-items: flex-start;
+    }
+
+    .container {
+        height: auto;
+        min-height: 0;
+        border-radius: 20px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .form-box,
+    .container.active .form-box {
+        position: static;
+        width: 100%;
+        height: auto;
+        padding: 28px 20px;
+        transition: none;
+        visibility: visible;
+    }
+
+    .form-box.register,
+    .container.active .form-box:not(.register) {
+        display: none;
+    }
+
+    .container.active .form-box.register {
+        display: flex;
+        visibility: visible;
+    }
+
+    .toggle-box {
+        position: static;
+        width: 100%;
+        height: auto;
+        background: #E07B00;
+    }
+
+    .toggle-box::before {
+        display: none;
+    }
+
+    .toggle-panel,
+    .container.active .toggle-panel {
+        position: static;
+        width: 100%;
+        height: auto;
+        padding: 24px 16px;
+        transition: none;
+    }
+
+    .toggle-panel.toggle-right,
+    .container.active .toggle-panel.toggle-left {
+        display: none;
+    }
+
+    .container.active .toggle-panel.toggle-right {
+        display: flex;
+    }
+
+    .container h1 {
+        font-size: clamp(24px, 7vw, 32px);
+        margin: 0;
+    }
+
+    .input-box {
+        margin: 18px 0;
+    }
+
+    .forgot-link {
+        margin: 0 0 15px;
+    }
+}
+
+@media (max-width: 360px) {
+    body {
+        padding: 10px;
+    }
+
+    .form-box,
+    .container.active .form-box {
+        padding: 22px 14px;
+    }
+
+    .social-icons a {
+        padding: 8px;
+        font-size: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}

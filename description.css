@@ -13,6 +13,7 @@ main {
     flex: 1;
     padding-bottom: 60px;
 }
+
 * {
     margin: 0;
     padding: 0;
@@ -166,6 +167,7 @@ body {
     word-wrap: break-word;
 
 }
+
 .orange-word {
     color: #FF8C00;
     font-weight: bold;
@@ -201,6 +203,7 @@ body {
     background-color: #e07b00;
     /* Зміна кольору при наведенні */
 }
+
 /* Категорії */
 .nav-categories {
     display: flex;
@@ -295,6 +298,7 @@ body {
     /* Помаранчевий, як інші елементи */
     font-weight: bold;
 }
+
 .search-container {
     position: relative;
     top: 35px;
@@ -342,6 +346,7 @@ body {
     width: 18px;
     height: 18px;
 }
+
 .orange-title {
     color: #FF8C00;
     font-weight: bold;
@@ -350,6 +355,7 @@ body {
 .black-title {
     color: #000000;
 }
+
 .footer {
     background-color: #E07B00;
     /*background-color: black;*/
@@ -359,7 +365,7 @@ body {
     padding: 40px 0;
     /* Відступи у футері */
     margin-top: 200px;
-    
+
 }
 
 .footer-container {
@@ -432,6 +438,7 @@ body {
     margin-top: 30px;
     /* Відстань від опису товару */
 }
+
 .availability {
     background-color: #FF8C00;
     /* Оранжевий фон */
@@ -448,6 +455,7 @@ body {
     margin-top: 40px;
     /* Відстань від блоку "Виробництво: EU" */
 }
+
 .price-info {
     margin-top: 30px;
     /* Відстань від блоку "В наявності" */
@@ -486,4 +494,294 @@ body {
     /* Не жирний текст */
     margin-top: 5px;
     /* Відстань між блоками */
+}
+
+/* Responsive layout — shared header and footer */
+img {
+    max-width: 100%;
+}
+
+.search-input {
+    min-width: 0;
+    width: 0;
+}
+
+.search-btn {
+    flex-shrink: 0;
+}
+
+.icon-wrapper {
+    position: relative;
+}
+
+.nav-categories {
+    max-width: calc(100% - 40px);
+    flex-wrap: wrap;
+}
+
+.category-block,
+.category-wrapper {
+    min-width: 0;
+}
+
+.category-block:focus-within .submenu {
+    display: block;
+}
+
+.submenu li a {
+    white-space: normal;
+}
+
+.footer-section {
+    overflow-wrap: anywhere;
+}
+
+.footer-socials {
+    flex-wrap: wrap;
+}
+
+@media (max-width: 1200px) {
+    .logo img {
+        width: 220px;
+        height: auto;
+    }
+
+    .search-container {
+        width: min(616px, calc(100% - 550px));
+    }
+
+    .category {
+        font-size: 20px;
+    }
+
+    .nav-categories {
+        gap: 12px;
+    }
+}
+
+@media (max-width: 900px) {
+    .header {
+        height: 48px;
+        padding: 0 16px;
+    }
+
+    .logo {
+        position: static;
+        display: block;
+        width: max-content;
+        max-width: calc(100% - 110px);
+        margin: 12px 16px;
+    }
+
+    .logo img {
+        display: block;
+        width: min(220px, 100%);
+        height: auto;
+    }
+
+    .user-container {
+        top: 68px;
+        right: 16px;
+        gap: 12px;
+    }
+
+    .search-container {
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none;
+        width: calc(100% - 32px);
+        height: 44px;
+        margin: 12px auto;
+    }
+
+    .search-btn {
+        height: 44px;
+        width: 44px;
+    }
+
+    .nav-categories {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: auto;
+        max-width: none;
+        margin: 14px 16px 20px;
+        gap: 12px 16px;
+    }
+
+    .category {
+        font-size: 18px;
+        padding: 8px 4px;
+    }
+
+    .submenu,
+    .dropdown {
+        min-width: 0;
+        width: max-content;
+        max-width: min(240px, calc(100vw - 32px));
+    }
+
+    .category-block:last-child .submenu,
+    .category-wrapper:last-child .dropdown {
+        left: auto;
+        right: 0;
+    }
+
+    .description {
+        position: static;
+        margin: 12px 16px;
+        overflow-wrap: anywhere;
+    }
+
+    .footer {
+        margin-top: 60px;
+        padding: 28px 0;
+    }
+
+    .footer-container {
+        width: calc(100% - 32px);
+        gap: 20px;
+    }
+
+    .footer-section {
+        flex: 1 1 220px;
+        min-width: 0;
+        margin: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo img {
+        width: min(170px, 100%);
+    }
+
+    .nav-categories {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .category {
+        display: block;
+        width: 100%;
+        font-size: 17px;
+    }
+
+    .submenu,
+    .dropdown {
+        position: static;
+        width: 100%;
+        max-width: 100%;
+        margin-top: 6px;
+    }
+
+    .footer-section {
+        flex-basis: 100%;
+    }
+
+    .footer-text {
+        font-size: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+/* Product details */
+#product-details {
+    width: calc(100% - 48px);
+    max-width: 1200px;
+    margin: 190px auto 0;
+    gap: clamp(24px, 4vw, 47px);
+    flex-wrap: nowrap;
+}
+
+.image-card {
+    flex: 0 1 350px;
+    min-width: 0;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    margin-top: 0;
+}
+
+.image-card img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 312 / 379;
+    object-fit: contain;
+}
+
+.product-info {
+    flex: 1 1 0;
+    min-width: 0;
+    margin-top: 0;
+    overflow-wrap: anywhere;
+}
+
+.product-info h3 {
+    font-size: clamp(22px, 3vw, 32px);
+}
+
+.buy-btn {
+    width: 100%;
+    max-width: 490px;
+    height: auto;
+    min-height: 56px;
+}
+
+.availability {
+    max-width: 100%;
+    height: auto;
+    min-height: 29px;
+}
+
+@media (max-width: 900px) {
+    #product-details {
+        margin: 24px auto 0;
+        width: calc(100% - 32px);
+    }
+}
+
+@media (max-width: 700px) {
+    #product-details {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .image-card {
+        flex: none;
+        max-width: 350px;
+        padding: 16px;
+    }
+
+    .product-info {
+        flex: none;
+        width: 100%;
+        max-width: none;
+    }
+
+    .buy-btn {
+        max-width: none;
+    }
+
+    .manufacturer,
+    .availability,
+    .price-info {
+        margin-top: 20px;
+    }
+
+    main {
+        padding-bottom: 24px;
+    }
 }

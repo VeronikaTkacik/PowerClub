@@ -9,8 +9,9 @@ body {
     background: rgb(224, 123, 0);
     background: radial-gradient(circle, rgba(224, 123, 0, 1) 0%, rgba(255, 255, 255, 1) 80%, rgba(255, 255, 255, 1) 90%);
 
-    
+
 }
+
 .header {
     background-color: #FF8C00;
     width: 100%;
@@ -81,6 +82,7 @@ body {
 .language-menu.active .arrow {
     transform: rotate(180deg);
 }
+
 .logo {
     position: absolute;
     top: 70px;
@@ -91,6 +93,7 @@ body {
     width: 286px;
     height: 98px;
 }
+
 .search-container {
     position: relative;
     top: 35px;
@@ -137,6 +140,7 @@ body {
     width: 18px;
     height: 18px;
 }
+
 /* Категорії */
 .nav-categories {
     display: flex;
@@ -231,6 +235,7 @@ body {
     /* Помаранчевий, як інші елементи */
     font-weight: bold;
 }
+
 .product-card {
 
     margin-top: 200px;
@@ -249,6 +254,7 @@ body {
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     /* Легка тінь */
 }
+
 .product-card:hover {
     transform: translateY(-10px) scale(1.05);
     /* Зміщуємо картку вгору і збільшуємо її */
@@ -290,6 +296,7 @@ body {
     background-color: #E07B00;
     /* Темніший при наведенні */
 }
+
 .product-container {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -312,6 +319,7 @@ body {
     gap: 10px;
     /* Відстань між елементами */
 }
+
 .icon-wrapper img {
     width: 28px;
     height: 28px;
@@ -334,6 +342,7 @@ body {
     cursor: pointer;
     z-index: 10;
 }
+
 .product-card1 {
 
     margin-top: 40px;
@@ -352,6 +361,7 @@ body {
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     /* Легка тінь */
 }
+
 .product-card1:hover {
     transform: translateY(-10px) scale(1.05);
     /* Зміщуємо картку вгору і збільшуємо її */
@@ -423,7 +433,7 @@ body {
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
-    
+
 }
 
 .footer-section {
@@ -451,6 +461,7 @@ body {
     width: 25px;
     height: 25px;
 }
+
 .footer p {
     margin-bottom: 8px;
     /* або більше, як тобі зручно */
@@ -460,15 +471,18 @@ body {
     margin-bottom: 0;
     /* щоб останній не мав зайвого відступу */
 }
+
 .footer h4 {
     margin-bottom: 8px;
     /* або більше, як тобі зручно */
 }
+
 .footer li {
     margin-bottom: 8px;
     /* або більше, як тобі зручно */
 }
-.footer-text{
+
+.footer-text {
     width: 100%;
     text-align: center;
     margin-top: 20px;
@@ -489,6 +503,7 @@ a:hover {
     text-decoration: underline;
     /* Підкреслення при наведенні */
 }
+
 .category-wrapper {
     position: relative;
     display: inline-block;
@@ -542,6 +557,7 @@ a:hover {
 .suggestions-list li:hover {
     background-color: #f0f0f0;
 }
+
 /* Додаткові стилі для ярлика з кількістю товарів */
 .cart-count {
     position: absolute;
@@ -557,6 +573,7 @@ a:hover {
     text-align: center;
     z-index: 20;
 }
+
 /* Preloader overlay */
 .preloader {
     position: fixed;
@@ -724,3 +741,312 @@ a:hover {
 }
 
 
+
+
+/* Responsive layout — shared header and footer */
+img {
+    max-width: 100%;
+}
+
+.search-input {
+    min-width: 0;
+    width: 0;
+}
+
+.search-btn {
+    flex-shrink: 0;
+}
+
+.icon-wrapper {
+    position: relative;
+}
+
+.nav-categories {
+    max-width: calc(100% - 40px);
+    flex-wrap: wrap;
+}
+
+.category-block,
+.category-wrapper {
+    min-width: 0;
+}
+
+.category-block:focus-within .submenu {
+    display: block;
+}
+
+.submenu li a {
+    white-space: normal;
+}
+
+.footer-section {
+    overflow-wrap: anywhere;
+}
+
+.footer-socials {
+    flex-wrap: wrap;
+}
+
+@media (max-width: 1200px) {
+    .logo img {
+        width: 220px;
+        height: auto;
+    }
+
+    .search-container {
+        width: min(616px, calc(100% - 550px));
+    }
+
+    .category {
+        font-size: 20px;
+    }
+
+    .nav-categories {
+        gap: 12px;
+    }
+}
+
+@media (max-width: 900px) {
+    .header {
+        height: 48px;
+        padding: 0 16px;
+    }
+
+    .logo {
+        position: static;
+        display: block;
+        width: max-content;
+        max-width: calc(100% - 110px);
+        margin: 12px 16px;
+    }
+
+    .logo img {
+        display: block;
+        width: min(220px, 100%);
+        height: auto;
+    }
+
+    .user-container {
+        top: 68px;
+        right: 16px;
+        gap: 12px;
+    }
+
+    .search-container {
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none;
+        width: calc(100% - 32px);
+        height: 44px;
+        margin: 12px auto;
+    }
+
+    .search-btn {
+        height: 44px;
+        width: 44px;
+    }
+
+    .nav-categories {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: auto;
+        max-width: none;
+        margin: 14px 16px 20px;
+        gap: 12px 16px;
+    }
+
+    .category {
+        font-size: 18px;
+        padding: 8px 4px;
+    }
+
+    .submenu,
+    .dropdown {
+        min-width: 0;
+        width: max-content;
+        max-width: min(240px, calc(100vw - 32px));
+    }
+
+    .category-block:last-child .submenu,
+    .category-wrapper:last-child .dropdown {
+        left: auto;
+        right: 0;
+    }
+
+    .description {
+        position: static;
+        margin: 12px 16px;
+        overflow-wrap: anywhere;
+    }
+
+    .footer {
+        margin-top: 60px;
+        padding: 28px 0;
+    }
+
+    .footer-container {
+        width: calc(100% - 32px);
+        gap: 20px;
+    }
+
+    .footer-section {
+        flex: 1 1 220px;
+        min-width: 0;
+        margin: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo img {
+        width: min(170px, 100%);
+    }
+
+    .nav-categories {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .category {
+        display: block;
+        width: 100%;
+        font-size: 17px;
+    }
+
+    .submenu,
+    .dropdown {
+        position: static;
+        width: 100%;
+        max-width: 100%;
+        margin-top: 6px;
+    }
+
+    .footer-section {
+        flex-basis: 100%;
+    }
+
+    .footer-text {
+        font-size: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+/* Product catalogue */
+.product-container,
+.product-container1 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(12px, 2vw, 24px);
+}
+
+.product-container {
+    margin-top: 200px;
+}
+
+.product-container1 {
+    margin-top: 24px;
+}
+
+.product-card,
+.product-card1 {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-wrap: anywhere;
+}
+
+.product-card img,
+.product-card1 img {
+    aspect-ratio: 1;
+    object-fit: contain;
+}
+
+.product-card .buy-btn,
+.product-card1 .buy-btn {
+    min-height: 44px;
+    max-width: 100%;
+    margin-top: auto;
+}
+
+.product-card .price,
+.product-card1 .price {
+    margin-bottom: 10px;
+}
+
+@media (max-width: 1100px) {
+
+    .product-container,
+    .product-container1 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .product-container {
+        margin-top: 24px;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .product-container,
+    .product-container1 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 0 16px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .product-card,
+    .product-card1 {
+        padding: 10px;
+    }
+
+    .product-card h3,
+    .product-card1 h3 {
+        font-size: 14px;
+    }
+
+    .product-card .buy-btn,
+    .product-card1 .buy-btn {
+        width: 100%;
+        padding: 8px 5px;
+    }
+
+    .dots {
+        transform: scale(.65);
+        flex-shrink: 0;
+    }
+}
+
+@media (max-width: 350px) {
+
+    .product-container,
+    .product-container1 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (hover: none) {
+
+    .product-card:hover,
+    .product-card1:hover {
+        transform: none;
+    }
+}
